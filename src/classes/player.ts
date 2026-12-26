@@ -143,13 +143,13 @@ export default class Player implements IPlayer {
         continue;
       }
 
-      allowed = allowed ? this.board[sprite.y - 1][sprite.x - 1] === ImageEnum.BLANK : false;
+      allowed = allowed ? this.board[sprite.yPos - 1][sprite.xPos - 1] === ImageEnum.BLANK : false;
 
       images.push({
         allowed: matrices.images[this.direction][allowed ? 0 : 1][blockIndex],
         disallowed: matrices.images[this.direction][allowed ? 0 : 1][blockIndex],
       });
-      blocks.push({ x: sprite.x - 1, y: sprite.y - 1 });
+      blocks.push({ x: sprite.xPos - 1, y: sprite.yPos - 1 });
       sprite.updateImage(images[images.length - 1][allowed ? 'allowed' : 'disallowed']);
       if (allowed) sprite.updateType(SpriteTypeEnum[SHIPS[this.shipOn]]);
     }
@@ -194,16 +194,11 @@ export default class Player implements IPlayer {
   private findSpriteByCoords = (x: number, y: number): ISprite | undefined =>
     this.sprites.find((s: ISprite) => s.key === `${this.key}-${x}-${y}`);
 
-  private refeshBoardImages = (): void => {
-    for (let y = this.yPos; y <= this.yPos + 9; y++) {
-      for (let x = 1; x <= 10; x++) {
-        const sprite = this.findSpriteByCoords(x, y);
-        if (!sprite) continue;
-
-        sprite.updateImage(this.board[y - 1][x - 1]);
-      }
-    }
-  };
+  // `yPos` counts from the top of this board; `y` counts from the top of the page.
+  private refeshBoardImages = (): void =>
+    this.sprites.forEach((sprite: ISprite) =>
+      sprite.updateImage(this.board[sprite.yPos - 1][sprite.xPos - 1]),
+    );
 
   private getMatrixByKey = (key: ShipName): IMatrices | undefined =>
     matrixData.find((block: IMatrices) => block.key === key);

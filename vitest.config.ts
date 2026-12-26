@@ -13,6 +13,7 @@ export default defineConfig({
       reporter: ['text', 'lcov'],
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/**/*.{test,spec}.{ts,tsx}', 'src/**/interfaces/**', 'src/vite-env.d.ts'],
+      thresholds: { 100: true },
     },
   },
 });
