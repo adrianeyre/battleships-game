@@ -75,4 +75,14 @@ describe('Sprite', () => {
     sprite.miss();
     expect(sprite.image).toContain('block-13');
   });
+
+  it('Method hit / miss: Should leave a square that is already marked alone', () => {
+    sprite.hit();
+    sprite.miss();
+    expect(sprite.image).toContain('block-14');
+
+    sprite.updateImage(ImageEnum.MISS);
+    sprite.hit();
+    expect(sprite.image).toContain('block-13');
+  });
 });

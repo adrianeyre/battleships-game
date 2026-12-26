@@ -76,4 +76,14 @@ describe('Draw Sprite', () => {
     expect(onMouseOver).toHaveBeenCalledWith('sprite-key');
     expect(onContextMenu).toHaveBeenCalledWith('sprite-key');
   });
+
+  it('Should ignore hover and right click when no handlers are given', async () => {
+    const onClick = vi.fn();
+
+    render(<DrawSprite {...buildProps({ onClick })} />);
+    await userEvent.hover(screen.getByAltText('sprite'));
+    await userEvent.pointer({ keys: '[MouseRight]', target: screen.getByAltText('sprite') });
+
+    expect(onClick).not.toHaveBeenCalled();
+  });
 });
