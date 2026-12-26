@@ -15,7 +15,7 @@ other's grid. Sink the whole fleet to win.
 
 ## <a name="Install">Installation and Run</a>
 
-Node 26 or newer is required (see `.nvmrc`).
+Node 26.15.1 or newer is required (see `.nvmrc`).
 
 ```shell
 $ git clone https://github.com/adrianeyre/battleships-game
@@ -47,7 +47,7 @@ info board renders, but starting a game fails.
 | `npm run preview`           | Serve the built site locally                        |
 | `npm test`                  | Run the Vitest suite once                           |
 | `npm run test:watch`        | Run the Vitest suite in watch mode                  |
-| `npm run test:coverage`     | Run the suite with a V8 coverage report             |
+| `npm run test:coverage`     | Run the suite with V8 coverage; fails below 100%    |
 | `npm run typecheck`         | `tsc --noEmit`                                      |
 | `npm run lint`              | ESLint over the repository                          |
 | `npm run format`            | Rewrite files with Prettier                         |

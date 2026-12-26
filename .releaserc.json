@@ -29,12 +29,12 @@
             { "type": "perf", "section": "Performance" },
             { "type": "refactor", "section": "Refactoring" },
             { "type": "revert", "section": "Reverts" },
-            { "type": "docs", "section": "Documentation", "hidden": false },
+            { "type": "docs", "section": "Documentation", "effect": "changelog" },
             { "type": "build", "section": "Build System" },
-            { "type": "chore", "hidden": true },
-            { "type": "ci", "hidden": true },
-            { "type": "style", "hidden": true },
-            { "type": "test", "hidden": true }
+            { "type": "chore", "effect": "hidden" },
+            { "type": "ci", "effect": "hidden" },
+            { "type": "style", "effect": "hidden" },
+            { "type": "test", "effect": "hidden" }
           ]
         }
       }
